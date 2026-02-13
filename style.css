@@ -1,0 +1,62 @@
+:root {
+    --neon-red: #ffffff;
+    --bg-color: #050505;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--neon-red);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+}
+
+.scene {
+    perspective: 1000px;
+}
+
+.antigravity-container {
+    transform-style: preserve-3d;
+    /* The vertical float animation (CSS Physics) */
+    animation: drift 6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+#ascii-output {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+    /* Text-xs equivalent */
+    line-height: 1;
+    /* Leading-none */
+    white-space: pre;
+    font-weight: bold;
+    color: #FAFAFA;
+    /* Matches user snippet tooltip */
+
+    /* Scaling trick for ultra-high resolution */
+    transform-origin: center;
+    opacity: 1;
+    transition: opacity 0.5s ease-in;
+
+    /* Centering */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.08);
+    /* Reduced scale to fit 800px width */
+    width: max-content;
+}
+
+/* Antigravity Drift Animation */
+@keyframes drift {
+    0% {
+        transform: translateY(20px) rotateX(5deg);
+    }
+
+    100% {
+        transform: translateY(-20px) rotateX(-5deg);
+    }
+}
